@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affiche A4 - Macarons Sucrés</title>
+<style>
+  /* =====================================================================
+     1. VOS 4 POLICES PERSONNALISÉES (Dossier Lib/Font/)
+  ===================================================================== */
+  @font-face {
+    font-family: 'Abril Fatface Regular';
+    src: url('Lib/Font/AbrilFatface-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Yellowtail Regular';
+    src: url('Lib/Font/Yellowtail-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Amaranth Bold';
+    src: url('Lib/Font/Amaranth-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Amaranth Bold Italic';
+    src: url('Lib/Font/Amaranth-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  /* =====================================================================
+     2. CONFIGURATION RAPIDE (Couleurs, font1 à font4, Stretch)
+  ===================================================================== */
+  :root {
+    /* Couleurs */
+    --c-primaire:   #912b2e;
+    --c-secondaire: #34130d;
+    --c-tertiaire:  #4c5a40;
+
+    /* Polices disponibles : --font1, --font2, --font3, --font4 */
+    --font1: 'Abril Fatface Regular', Georgia, serif;
+    --font2: 'Yellowtail Regular', cursive, sans-serif;
+    --font3: 'Amaranth Bold', system-ui, sans-serif;
+    --font4: 'Amaranth Bold Italic', system-ui, sans-serif;
+
+    /* Facteurs d'étirement (1.02 = 102% largeur, 1.33 = 133% hauteur) */
+    --stretch-x: 1.02;
+    --stretch-y: 1.33;
+
+    /* Dimensions de référence A4 Portrait figées en px (210mm x 297mm @ 96dpi) */
+    --a4-w: 794px;
+    --a4-h: 1123px;
+  }
+
+  /* Applique le stretch 102% horizontal / 133% vertical */
+  .stretch-typo {
+    display: inline-block;
+    flex: 0 0 auto;
+    transform: scale(var(--stretch-x), var(--stretch-y));
+    transform-origin: center center;
+  }
+
+  /* =====================================================================
+     3. STYLES INDIVIDUELS :
+        - Changez "--typo" (font1 à font4)
+        - Réglez directement margin-top / margin-bottom / margin-left / margin-right
+  ===================================================================== */
+  .txt-marche {
+    --typo: var(--font1);
+    font-family: var(--typo);
+    color: var(--c-primaire);
+    text-transform: uppercase;
+    font-size: 68px;
+    line-height: 1.05;
+    letter-spacing: 2px;
+    margin-top: 70px;
+  }
+
+  .txt-macarons {
+    --typo: var(--font1);
+    font-family: var(--typo);
+    color: var(--c-secondaire);
+    text-transform: uppercase;
+    font-size: 52px;
+    line-height: 1.05;
+    margin-top: 70px;
+  }
+
+  .txt-maison {
+    --typo: var(--font2);
+    font-family: var(--typo);
+    color: var(--c-secondaire);
+    font-size: 52px;
+    line-height: 1.1;
+    margin-top: 20px;
+  }
+
+  .txt-gluten {
+    --typo: var(--font2);
+    font-family: var(--typo);
+    color: var(--c-tertiaire);
+    font-size: 44px;
+    line-height: 1.1;
+    margin-top: 260px;
+  }
+
+  .txt-quantite {
+    --typo: var(--font3);
+    font-family: var(--typo);
+    color: var(--c-secondaire);
+    text-transform: uppercase;
+    font-size: 46px;
+    line-height: 1.1;
+    margin-top: 70px;
+    margin-right: 130px;
+    text-align: right;
+  }
+
+  .txt-prix-unite {
+    --typo: var(--font4);
+    font-family: var(--typo);
+    color: var(--c-tertiaire);
+    text-transform: uppercase;
+    font-size: 35px;
+    line-height: 1.1;
+    margin-top: 20px;
+    margin-right: 80px;
+    text-align: right;
+  }
+
+  .txt-prix-lot {
+    --typo: var(--font3);
+    font-family: var(--typo);
+    color: var(--c-tertiaire);
+    font-size: 80px;
+    line-height: 1.05;
+    padding: 6px 34px;
+    border-radius: 15px;
+    margin-top: -107px;
+    margin-left: 425px;
+    text-shadow: 0px 3px 4px rgba(0, 0, 0, 0.28);
+  }
+
+  .txt-sucre {
+    --typo: var(--font3);
+    font-family: var(--typo);
+    color: var(--c-secondaire);
+    font-size: 40px;
+    line-height: 1.1;
+    margin-top: 130px;
+  }
+
+  /* =====================================================================
+     4. MOTEUR D'AFFICHAGE ÉCRAN (100% visible) & EXPORT PDF (A4 exact)
+  ===================================================================== */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: #1e1e1e;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* Conteneur plein écran qui centre la scène mise à l'échelle */
+  #viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Boîte de mise à l'échelle : sa taille réelle (layout) suit l'échelle */
+  #scale-box {
+    width: var(--a4-w);
+    height: var(--a4-h);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .toolbar p {
+    font-size: 12px;
+    color: #444;
+    max-width: 180px;
+  }
+  .btn-pdf {
+    background: #27AE60;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-pdf:hover { background: #219150; }
+
+  #page-a4 {
+    width: var(--a4-w);
+    height: var(--a4-h);
+    min-width: var(--a4-w);
+    min-height: var(--a4-h);
+    flex: 0 0 auto;
+    background-color: var(--c-tertiaire);
+    background-image: url('lib/Fond/NoelSucre.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    transform-origin: center center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 40px 56px;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    cursor: text;
+    max-width: 100%;
+    white-space: nowrap;
+    border-radius: 6px;
+    transition: box-shadow 0.15s;
+  }
+  [contenteditable="true"]:hover {
+    box-shadow: 0 0 0 1.5px rgba(52, 152, 219, 0.5);
+  }
+  [contenteditable="true"]:focus {
+    box-shadow: 0 0 0 2px #3498db;
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body, #viewport {
+      background: none;
+      height: auto;
+      width: auto;
+      overflow: visible;
+      display: block;
+    }
+    #scale-box {
+      width: 210mm;
+      height: 297mm;
+      display: block;
+    }
+    .toolbar { display: none !important; }
+    #page-a4 {
+      width: 210mm;
+      height: 297mm;
+      min-width: 210mm;
+      min-height: 297mm;
+      transform: none !important;
+      box-shadow: none;
+      margin: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    [contenteditable="true"] {
+      box-shadow: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <p>💡 Cliquez sur n'importe quel texte pour le modifier.</p>
+    <button class="btn-pdf" onclick="exporterPDF()">📄 Exporter en PDF</button>
+  </div>
+
+  <div id="viewport">
+    <div id="scale-box">
+      <main id="page-a4">
+        <div class="txt-marche stretch-typo" contenteditable="true" spellcheck="false">marché de noël</div>
+
+        <div class="txt-macarons stretch-typo" contenteditable="true" spellcheck="false">macarons sucrés</div>
+
+        <div class="txt-maison stretch-typo" contenteditable="true" spellcheck="false">faits maison</div>
+
+        <div class="txt-gluten stretch-typo" contenteditable="true" spellcheck="false">sans gluten</div>
+
+        <div class="txt-quantite stretch-typo" contenteditable="true" spellcheck="false">9 macarons</div>
+
+        <div class="txt-prix-unite stretch-typo" contenteditable="true" spellcheck="false">2€ l'unité</div>
+
+        <div class="txt-prix-lot stretch-typo" contenteditable="true" spellcheck="false">16€</div>
+
+        <div class="txt-sucre stretch-typo" contenteditable="true" spellcheck="false">25% de sucre en moins</div>
+      </main>
+    </div>
+  </div>
+
+<script>
+  const BASE_W = 794;
+  const BASE_H = 1123;
+
+  function ajusterEchelleA4() {
+    const page = document.getElementById('page-a4');
+    const scaleBox = document.getElementById('scale-box');
+    const margeEcran = 32;
+
+    const dispoW = Math.max(100, window.innerWidth - margeEcran);
+    const dispoH = Math.max(100, window.innerHeight - margeEcran);
+
+    const echelle = Math.min(dispoW / BASE_W, dispoH / BASE_H);
+
+    page.style.transform = `scale(${echelle})`;
+    scaleBox.style.width = `${BASE_W * echelle}px`;
+    scaleBox.style.height = `${BASE_H * echelle}px`;
+  }
+
+  window.addEventListener('resize', ajusterEchelleA4);
+  window.addEventListener('load', ajusterEchelleA4);
+  ajusterEchelleA4();
+
+  function exporterPDF() {
+    if (document.activeElement) {
+      document.activeElement.blur();
+    }
+    window.print();
+  }
+</script>
+
+</body>
+</html>
