@@ -118,15 +118,16 @@
      rétrécit tout seul pour ne jamais la dépasser). */
 
   /* COOKIES : goûts à gauche du cartouche de prix, prix dans le cartouche,
-     phrase du bas à sa place habituelle */
+     phrase du bas à sa place habituelle.
+     Le prix (.txt-prix-lot) garde EXACTEMENT la même taille (80px), le même
+     padding et la même police que sur les affiches sucrées / salées :
+     seule sa hauteur (--y) est ajustée pour rester centré dans le cartouche. */
   body[data-type="cookie"] .txt-quantite {
     --x: 295px; --y: 830px; --max-w: 380px;
     font-size: 36px;
   }
   body[data-type="cookie"] .txt-prix-lot {
-    --y: 803px; --max-w: 185px;
-    font-size: 46px;
-    padding: 6px 0;
+    --y: 803px;
   }
   body[data-type="cookie"] .txt-prix-unite { display: none; }  /* le prix est dans le cartouche */
 
@@ -335,7 +336,7 @@
     },
     cookie: {
       label: 'Cookies', fond: 'cookie',
-      macarons: "cookies", quantite: "Chocolat,<br>Nutella,<br>Framboise<br>Chocolat blanc", unite: "", lot: "3€<br>l'unité",
+      macarons: "cookies", quantite: "Chocolat,<br>Nutella,<br>Framboise<br>Chocolat blanc", unite: "", lot: "3€",
       sucre: "Un plaisir simple et authentique<br>Moelleux et Gourmands"
     }
   };
