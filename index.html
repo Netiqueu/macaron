@@ -3,187 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Affiche A4 - Macarons Sucrés</title>
+<title>Mes affiches de marché</title>
 <style>
   /* =====================================================================
-     1. VOS 4 POLICES PERSONNALISÉES (Dossier Lib/Font/)
+     1. POLICES (dossier Lib/Font/)
   ===================================================================== */
-  @font-face {
-    font-family: 'Abril Fatface Regular';
-    src: url('Lib/Font/AbrilFatface-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: 'Yellowtail Regular';
-    src: url('Lib/Font/Yellowtail-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: 'Amaranth Bold';
-    src: url('Lib/Font/Amaranth-Bold.ttf') format('truetype');
-    font-weight: bold;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: 'Amaranth Bold Italic';
-    src: url('Lib/Font/Amaranth-BoldItalic.ttf') format('truetype');
-    font-weight: bold;
-    font-style: italic;
-  }
+  @font-face { font-family: 'Abril Fatface Regular'; src: url('Lib/Font/AbrilFatface-Regular.ttf') format('truetype'); font-weight: normal; font-style: normal; }
+  @font-face { font-family: 'Yellowtail Regular'; src: url('Lib/Font/Yellowtail-Regular.ttf') format('truetype'); font-weight: normal; font-style: normal; }
+  @font-face { font-family: 'Amaranth Bold'; src: url('Lib/Font/Amaranth-Bold.ttf') format('truetype'); font-weight: bold; font-style: normal; }
+  @font-face { font-family: 'Amaranth Bold Italic'; src: url('Lib/Font/Amaranth-BoldItalic.ttf') format('truetype'); font-weight: bold; font-style: italic; }
 
   /* =====================================================================
-     2. CONFIGURATION RAPIDE (Couleurs, font1 à font4, Stretch)
+     2. CONFIGURATION RAPIDE
   ===================================================================== */
   :root {
-    /* Couleurs */
     --c-primaire:   #912b2e;
     --c-secondaire: #34130d;
     --c-tertiaire:  #4c5a40;
 
-    /* Polices disponibles : --font1, --font2, --font3, --font4 */
     --font1: 'Abril Fatface Regular', Georgia, serif;
     --font2: 'Yellowtail Regular', cursive, sans-serif;
     --font3: 'Amaranth Bold', system-ui, sans-serif;
     --font4: 'Amaranth Bold Italic', system-ui, sans-serif;
 
-    /* Facteurs d'étirement (1.02 = 102% largeur, 1.33 = 133% hauteur) */
     --stretch-x: 1.02;
     --stretch-y: 1.33;
 
-    /* Dimensions de référence A4 Portrait figées en px (210mm x 297mm @ 96dpi) */
+    /* A4 portrait figé en px (210mm x 297mm @ 96dpi) */
     --a4-w: 794px;
     --a4-h: 1123px;
   }
 
-  /* Applique le stretch 102% horizontal / 133% vertical */
+  /* Chaque texte est INDÉPENDANT : il est posé sur l'affiche par son CENTRE
+     (--x = distance depuis la gauche, --y = distance depuis le haut, en px sur
+     l'affiche de 794 x 1123). Agrandir ou rétrécir un texte (font-size) ne
+     déplace donc aucun autre texte : il grandit autour de son centre. */
   .stretch-typo {
-    display: inline-block;
-    flex: 0 0 auto;
-    transform: scale(var(--stretch-x), var(--stretch-y));
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    min-width: 3em;   /* une zone vide reste cliquable */
+    min-height: 1em;
+    transform: translate(-50%, -50%) scale(var(--stretch-x), var(--stretch-y));
     transform-origin: center center;
   }
 
   /* =====================================================================
-     3. STYLES INDIVIDUELS :
-        - Changez "--typo" (font1 à font4)
-        - Réglez directement margin-top / margin-bottom / margin-left / margin-right
+     3. STYLE ET POSITION DE CHAQUE TEXTE
+        (positions = celles du rendu précédent, converties en --x / --y)
   ===================================================================== */
-  .txt-marche {
-    --typo: var(--font1);
-    font-family: var(--typo);
+  .txt-macarons {
+    --x: 397px; --y: 141.5px;
+    font-family: var(--font1);
     color: var(--c-primaire);
     text-transform: uppercase;
-    font-size: 68px;
+    font-size: 60px;
     line-height: 1.05;
     letter-spacing: 2px;
-    margin-top: 70px;
   }
-
-  .txt-macarons {
-    --typo: var(--font1);
-    font-family: var(--typo);
-    color: var(--c-secondaire);
-    text-transform: uppercase;
-    font-size: 52px;
-    line-height: 1.05;
-    margin-top: 70px;
-  }
-
   .txt-maison {
-    --typo: var(--font2);
-    font-family: var(--typo);
+    --x: 397px; --y: 302.5px;
+    font-family: var(--font2);
     color: var(--c-secondaire);
-    font-size: 52px;
+    font-size: 90px;
     line-height: 1.1;
-    margin-top: 20px;
   }
-
   .txt-gluten {
-    --typo: var(--font2);
-    font-family: var(--typo);
+    --x: 397px; --y: 671.2px;
+    font-family: var(--font2);
     color: var(--c-tertiaire);
     font-size: 44px;
     line-height: 1.1;
-    margin-top: 260px;
   }
-
   .txt-quantite {
-    --typo: var(--font3);
-    font-family: var(--typo);
+    --x: 332px; --y: 775.7px;
+    font-family: var(--font3);
     color: var(--c-secondaire);
     text-transform: uppercase;
     font-size: 46px;
     line-height: 1.1;
-    margin-top: 70px;
-    margin-right: 130px;
-    text-align: right;
+    text-align: left;
   }
-
   .txt-prix-unite {
-    --typo: var(--font4);
-    font-family: var(--typo);
+    --x: 357px; --y: 840.25px;
+    font-family: var(--font4);
     color: var(--c-tertiaire);
     text-transform: uppercase;
     font-size: 35px;
     line-height: 1.1;
-    margin-top: 20px;
-    margin-right: 80px;
+    min-height: 1.1em;
     text-align: right;
   }
-
   .txt-prix-lot {
-    --typo: var(--font3);
-    font-family: var(--typo);
+    --x: 609.5px; --y: 800.5px;
+    font-family: var(--font3);
     color: var(--c-tertiaire);
     font-size: 80px;
     line-height: 1.05;
+    min-height: calc(1.05em + 12px);
     padding: 6px 34px;
     border-radius: 15px;
-    margin-top: -107px;
-    margin-left: 425px;
     text-shadow: 0px 3px 4px rgba(0, 0, 0, 0.28);
   }
-
   .txt-sucre {
-    --typo: var(--font3);
-    font-family: var(--typo);
+    --x: 397px; --y: 1003.5px;
+    font-family: var(--font3);
     color: var(--c-secondaire);
-    font-size: 40px;
+    font-size: 30px;
     line-height: 1.1;
-    margin-top: 130px;
   }
+
+  /* Positions propres à UNE affiche : on ne change que ce qui diffère.
+     --x / --y = centre du texte ; --max-w = largeur maximale (le texte
+     rétrécit tout seul pour ne jamais la dépasser). */
+
+  /* COOKIES : goûts à gauche du cartouche de prix, prix dans le cartouche,
+     phrase du bas à sa place habituelle */
+  body[data-type="cookie"] .txt-quantite {
+    --x: 295px; --y: 830px; --max-w: 380px;
+    font-size: 36px;
+  }
+  body[data-type="cookie"] .txt-prix-lot {
+    --y: 803px; --max-w: 185px;
+    font-size: 46px;
+    padding: 6px 0;
+  }
+  body[data-type="cookie"] .txt-prix-unite { display: none; }  /* le prix est dans le cartouche */
+
+  /* Autres exemples :
+     body[data-marche="noel"][data-type="sale"] .txt-gluten { --y: 660px; }
+     body[data-type="ancienne"] .txt-macarons { --x: 380px; font-size: 54px; }
+     (marche = noel | normal ; type = sucre | sale | ancienne | cookie)      */
 
   /* =====================================================================
-     4. MOTEUR D'AFFICHAGE ÉCRAN (100% visible) & EXPORT PDF (A4 exact)
+     4. ÉCRAN : barre de choix en haut + affiche qui s'adapte à la fenêtre
   ===================================================================== */
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    background-color: #1e1e1e;
     height: 100%;
     width: 100%;
+    background: #1e1e1e;
     overflow: hidden;
-    font-family: system-ui, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  body {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Conteneur plein écran qui centre la scène mise à l'échelle */
+  #barre {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 28px;
+    padding: 12px 18px;
+    background: #34130d;
+    color: #f6e9df;
+    border-bottom: 3px solid #912b2e;
+  }
+  .groupe { display: flex; flex-direction: column; gap: 6px; }
+  .groupe.fin { margin-left: auto; }
+  .etiquette { font-size: 13px; font-weight: 600; color: #e9c9b6; }
+  .rang { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+
+  .choix {
+    min-height: 46px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f6e9df;
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(246, 233, 223, 0.3);
+    border-radius: 10px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .choix:hover { background: rgba(255, 255, 255, 0.16); }
+  .choix[aria-pressed="true"] {
+    background: #912b2e;
+    border-color: #fff;
+    color: #fff;
+  }
+  .choix.discret { font-weight: 600; font-size: 14px; }
+
+  .btn-pdf {
+    min-height: 46px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: #2e8b57;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .btn-pdf:hover { background: #247247; }
+  .btn-pdf:disabled { opacity: 0.7; cursor: wait; }
+
+  .ligne-aide {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 13px;
+    color: #e9c9b6;
+  }
+
   #viewport {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
   }
-
-  /* Boîte de mise à l'échelle : sa taille réelle (layout) suit l'échelle */
   #scale-box {
     width: var(--a4-w);
     height: var(--a4-h);
@@ -193,56 +233,20 @@
     flex: 0 0 auto;
   }
 
-  .toolbar {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 12px 16px;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-  .toolbar p {
-    font-size: 12px;
-    color: #444;
-    max-width: 180px;
-  }
-  .btn-pdf {
-    background: #27AE60;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: bold;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn-pdf:hover { background: #219150; }
-
-  #page-a4 {
+  .affiche {
+    position: relative;
     width: var(--a4-w);
     height: var(--a4-h);
     min-width: var(--a4-w);
     min-height: var(--a4-h);
     flex: 0 0 auto;
-    background-image: url('Lib/Fond/NoelSucre.png');
+    background-color: #fff;
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     transform-origin: center center;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
     text-align: center;
-    padding: 40px 56px;
   }
 
   [contenteditable="true"] {
@@ -253,107 +257,302 @@
     border-radius: 6px;
     transition: box-shadow 0.15s;
   }
-  [contenteditable="true"]:hover {
-    box-shadow: 0 0 0 1.5px rgba(52, 152, 219, 0.5);
-  }
-  [contenteditable="true"]:focus {
-    box-shadow: 0 0 0 2px #3498db;
-    background-color: rgba(255, 255, 255, 0.15);
-  }
+  [contenteditable="true"]:hover { box-shadow: 0 0 0 1.5px rgba(52, 152, 219, 0.6); }
+  [contenteditable="true"]:focus { box-shadow: 0 0 0 2px #3498db; background-color: rgba(255, 255, 255, 0.15); }
 
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
+  /* Ctrl+P reste possible en secours */
+  @page { size: A4 portrait; margin: 0; }
   @media print {
-    html, body, #viewport {
-      background: none;
-      height: auto;
-      width: auto;
-      overflow: visible;
-      display: block;
+    html, body { background: none; height: auto; overflow: visible; display: block; }
+    #barre { display: none !important; }
+    #viewport { display: block; overflow: visible; }
+    #scale-box { width: 210mm !important; height: 297mm !important; display: block; }
+    .affiche {
+      width: 210mm; height: 297mm; min-width: 210mm; min-height: 297mm;
+      transform: none !important; box-shadow: none; margin: 0;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
     }
-    #scale-box {
-      width: 210mm;
-      height: 297mm;
-      display: block;
-    }
-    .toolbar { display: none !important; }
-    #page-a4 {
-      width: 210mm;
-      height: 297mm;
-      min-width: 210mm;
-      min-height: 297mm;
-      transform: none !important;
-      box-shadow: none;
-      margin: 0;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-    [contenteditable="true"] {
-      box-shadow: none !important;
-    }
+    [contenteditable="true"] { box-shadow: none !important; background: none !important; }
   }
 </style>
 </head>
-<body>
+<body data-marche="noel" data-type="sucre">
 
-  <div class="toolbar">
-    <p>💡 Cliquez sur n'importe quel texte pour le modifier.</p>
-    <button class="btn-pdf" onclick="exporterPDF()">📄 Exporter en PDF</button>
-  </div>
+  <header id="barre">
+    <div class="groupe">
+      <div class="rang" id="marches">
+        <button class="choix" data-marche="noel">🎄 Marché de Noël</button>
+        <button class="choix" data-marche="normal">🛒 Marché habituel</button>
+      </div>
+    </div>
+
+    <div class="groupe">
+      <div class="rang" id="types"></div>
+    </div>
+
+    <div class="rang">
+      <button class="choix discret" id="btn-reset" title="Remet les textes d’origine de cette affiche">Réinitialiser</button>
+      <button class="btn-pdf" id="btn-pdf">📄 PDF</button>
+    </div>
+  </header>
 
   <div id="viewport">
     <div id="scale-box">
-      <main id="page-a4">
-        <div class="txt-marche stretch-typo" contenteditable="true" spellcheck="false">marché de noël</div>
-
-        <div class="txt-macarons stretch-typo" contenteditable="true" spellcheck="false">macarons sucrés</div>
-
-        <div class="txt-maison stretch-typo" contenteditable="true" spellcheck="false">faits maison</div>
-
-        <div class="txt-gluten stretch-typo" contenteditable="true" spellcheck="false">sans gluten</div>
-
-        <div class="txt-quantite stretch-typo" contenteditable="true" spellcheck="false">9 macarons</div>
-
-        <div class="txt-prix-unite stretch-typo" contenteditable="true" spellcheck="false">2€ l'unité</div>
-
-        <div class="txt-prix-lot stretch-typo" contenteditable="true" spellcheck="false">16€</div>
-
-        <div class="txt-sucre stretch-typo" contenteditable="true" spellcheck="false">25% de sucre en moins</div>
+      <main id="page-a4" class="affiche">
+        <div class="txt-macarons stretch-typo" data-champ="macarons" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-maison stretch-typo" data-champ="maison" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-gluten stretch-typo" data-champ="gluten" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-quantite stretch-typo" data-champ="quantite" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-prix-unite stretch-typo" data-champ="unite" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-prix-lot stretch-typo" data-champ="lot" contenteditable="true" spellcheck="false"></div>
+        <div class="txt-sucre stretch-typo" data-champ="sucre" contenteditable="true" spellcheck="false"></div>
       </main>
     </div>
   </div>
 
 <script>
-  const BASE_W = 794;
-  const BASE_H = 1123;
-
-  function ajusterEchelleA4() {
-    const page = document.getElementById('page-a4');
-    const scaleBox = document.getElementById('scale-box');
-    const margeEcran = 32;
-
-    const dispoW = Math.max(100, window.innerWidth - margeEcran);
-    const dispoH = Math.max(100, window.innerHeight - margeEcran);
-
-    const echelle = Math.min(dispoW / BASE_W, dispoH / BASE_H);
-
-    page.style.transform = `scale(${echelle})`;
-    scaleBox.style.width = `${BASE_W * echelle}px`;
-    scaleBox.style.height = `${BASE_H * echelle}px`;
-  }
-
-  window.addEventListener('resize', ajusterEchelleA4);
-  window.addEventListener('load', ajusterEchelleA4);
-  ajusterEchelleA4();
-
-  function exporterPDF() {
-    if (document.activeElement) {
-      document.activeElement.blur();
+  /* =====================================================================
+     A. LES 4 TYPES D'AFFICHES
+        fond = nom du fichier dans Lib/Fond/ (Noël : "noel" + fond)
+        Marché normal : Lib/Fond/sucre.png, sale.png, ancienne.png, cookie.png
+        Marché de Noël : Lib/Fond/noelsucre.png, noelsale.png, noelancienne.png, noelcookie.png
+  ===================================================================== */
+  const TYPES = {
+    sucre: {
+      label: 'Sucrés', fond: 'sucre',
+      macarons: "macarons sucrés", quantite: "9 macarons", unite: "1,5€ l'unité", lot: "10€",
+      sucre: "25% de sucre en moins<br>pour plus de poudre d'amande"
+    },
+    sale: {
+      label: 'Salés', fond: 'sale',
+      macarons: "macarons salés", quantite: "9 macarons", unite: "2€ l'unité", lot: "16€",
+      sucre: "25% de sucre en moins<br>pour plus de poudre d'amande"
+    },
+    ancienne: {
+      label: 'À l’ancienne', fond: 'ancienne',
+      macarons: "macarons à l'ancienne", quantite: "le sachet", unite: "", lot: "5€",
+      sucre: "Un plaisir simple et authentique<br>Moelleux et Gourmands"
+    },
+    cookie: {
+      label: 'Cookies', fond: 'cookie',
+      macarons: "cookies", quantite: "Chocolat,<br>Nutella,<br>Framboise<br>Chocolat blanc", unite: "", lot: "3€<br>l'unité",
+      sucre: "Un plaisir simple et authentique<br>Moelleux et Gourmands"
     }
-    window.print();
+  };
+  const FIXES = { maison: "faits maison", gluten: "sans gluten" }; // identiques sur toutes les affiches
+
+  /* =====================================================================
+     B. OUTILS
+  ===================================================================== */
+  const BASE_W = 794, BASE_H = 1123;
+  const MARGE_TEXTE = 56;     // un texte ne dépasse jamais cette marge sur les côtés
+  const $ = (s) => document.querySelector(s);
+  const page = $('#page-a4'), box = $('#scale-box'), viewport = $('#viewport');
+  const champs = [...page.querySelectorAll('[data-champ]')];
+  const etat = { marche: 'noel', type: 'sucre' };
+  const modifs = {};          // textes modifiés, gardés par affiche tant que la page reste ouverte
+  let jeton = 0;
+
+  const cle = () => etat.marche + '-' + etat.type;
+  const defaut = (t, k) => (k in FIXES ? FIXES[k] : t[k]);
+
+  /* =====================================================================
+     C. AFFICHAGE D'UNE AFFICHE (fond + textes)
+  ===================================================================== */
+  function chargerFond(url) {
+    return new Promise((ok, ko) => {
+      const img = new Image();
+      img.onload = ok;
+      img.onerror = ko;
+      img.src = url;
+    });
   }
+
+  function majBoutons() {
+    document.querySelectorAll('[data-marche]').forEach(b => b.setAttribute('aria-pressed', b.dataset.marche === etat.marche));
+    document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === etat.type));
+    document.body.dataset.marche = etat.marche;
+    document.body.dataset.type = etat.type;
+  }
+
+  /* Réduit la taille d'un texte seulement s'il sortirait de l'affiche
+     (largeur permise = autour de son centre, jusqu'aux marges gauche/droite) */
+  function ajusterTexte(el) {
+    el.style.fontSize = '';
+    const cs = getComputedStyle(el);
+    const cx = parseFloat(cs.left);
+    let largeurUtile = 2 * Math.min(cx - MARGE_TEXTE, BASE_W - MARGE_TEXTE - cx);
+    const maxCss = parseFloat(cs.getPropertyValue('--max-w'));   // largeur max propre à une affiche (facultatif)
+    if (maxCss > 0) largeurUtile = Math.min(largeurUtile, maxCss);
+    const etirement = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stretch-x')) || 1;
+    const besoin = el.scrollWidth * etirement;
+    if (besoin > largeurUtile && largeurUtile > 0) {
+      el.style.fontSize = (parseFloat(cs.fontSize) * largeurUtile / besoin * 0.97) + 'px';
+    }
+  }
+  const ajusterTous = () => champs.forEach(ajusterTexte);
+
+  async function afficher() {
+    majBoutons();
+    const t = TYPES[etat.type];
+    const url = 'Lib/Fond/' + (etat.marche === 'noel' ? 'noel' : '') + t.fond + '.png';
+    const moi = ++jeton;
+    const sauve = modifs[cle()] || {};
+
+    champs.forEach(el => {
+      const k = el.dataset.champ;
+      el.innerHTML = (k in sauve) ? sauve[k] : defaut(t, k);
+    });
+    ajusterTous();
+
+    try {
+      await chargerFond(url);
+      if (moi !== jeton) return;
+      page.style.backgroundImage = 'url("' + url + '")';
+    } catch (e) {
+      if (moi !== jeton) return;
+      page.style.backgroundImage = 'none';
+    }
+  }
+
+  /* =====================================================================
+     D. ÉCHELLE : l'affiche entière reste toujours visible
+  ===================================================================== */
+  function ajusterEchelle() {
+    const marge = 16;
+    const e = Math.max(0.1, Math.min(
+      (viewport.clientWidth - 2 * marge) / BASE_W,
+      (viewport.clientHeight - 2 * marge) / BASE_H
+    ));
+    page.style.transform = 'scale(' + e + ')';
+    box.style.width = (BASE_W * e) + 'px';
+    box.style.height = (BASE_H * e) + 'px';
+  }
+
+  /* =====================================================================
+     E. ENREGISTRER EN PDF (sans passer par l'impression)
+  ===================================================================== */
+  function chargerScript(src) {
+    return new Promise((ok, ko) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = ok;
+      s.onerror = () => ko(new Error('Chargement impossible : ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  async function chargerH2C() {
+    if (window.html2canvas) return;
+    try { await chargerScript('Lib/html2canvas.min.js'); }
+    catch (e) { await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); }
+  }
+
+  /* Fabrique un PDF A4 d'une page contenant l'image JPEG */
+  function creerPDF(jpeg, w, h) {
+    const enc = new TextEncoder();
+    const parts = [], pos = [];
+    let longueur = 0;
+    const ajout = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); longueur += b.length; };
+    const contenu = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+
+    ajout('%PDF-1.4\n');
+    pos[1] = longueur; ajout('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');
+    pos[2] = longueur; ajout('2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n');
+    pos[3] = longueur; ajout('3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>endobj\n');
+    pos[4] = longueur;
+    ajout('4 0 obj<</Type/XObject/Subtype/Image/Width ' + w + '/Height ' + h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpeg.length + '>>stream\n');
+    ajout(jpeg);
+    ajout('\nendstream\nendobj\n');
+    pos[5] = longueur; ajout('5 0 obj<</Length ' + contenu.length + '>>stream\n' + contenu + '\nendstream\nendobj\n');
+
+    const xref = longueur;
+    let table = 'xref\n0 6\n0000000000 65535 f \n';
+    for (let i = 1; i <= 5; i++) table += String(pos[i]).padStart(10, '0') + ' 00000 n \n';
+    ajout(table + 'trailer<</Size 6/Root 1 0 R>>\nstartxref\n' + xref + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function telecharger(blob, nom) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nom;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
+  async function enregistrerPDF() {
+    const btn = $('#btn-pdf');
+    if (btn.disabled) return;
+    const libelle = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Création du PDF…';
+    let hote = null;
+    try {
+      if (document.activeElement) document.activeElement.blur();
+      await document.fonts.ready;
+      await chargerH2C();
+
+      // Copie de l'affiche à taille réelle, hors écran (sans l'effet de zoom de l'écran)
+      hote = document.createElement('div');
+      hote.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + BASE_W + 'px;height:' + BASE_H + 'px;';
+      const copie = page.cloneNode(true);
+      copie.removeAttribute('id');
+      copie.style.transform = 'none';
+      copie.style.boxShadow = 'none';
+      hote.appendChild(copie);
+      document.body.appendChild(hote);
+
+      const canvas = await window.html2canvas(copie, { scale: 3, backgroundColor: '#ffffff', logging: false, useCORS: true });
+      const jpeg = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.95));
+      const octets = new Uint8Array(await jpeg.arrayBuffer());
+      telecharger(creerPDF(octets, canvas.width, canvas.height), 'affiche-' + etat.marche + '-' + etat.type + '.pdf');
+    } catch (e) {
+      console.error(e);
+    } finally {
+      if (hote) hote.remove();
+      btn.disabled = false;
+      btn.textContent = libelle;
+    }
+  }
+
+  /* =====================================================================
+     F. DÉMARRAGE ET ÉVÉNEMENTS
+  ===================================================================== */
+  $('#types').innerHTML = Object.keys(TYPES)
+    .map(k => '<button class="choix" data-type="' + k + '">' + TYPES[k].label + '</button>').join('');
+
+  $('#barre').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.marche) { etat.marche = b.dataset.marche; afficher(); }
+    else if (b.dataset.type) { etat.type = b.dataset.type; afficher(); }
+    else if (b.id === 'btn-reset') { delete modifs[cle()]; afficher(); }
+    else if (b.id === 'btn-pdf') { enregistrerPDF(); }
+  });
+
+  champs.forEach(el => {
+    el.addEventListener('input', () => {
+      (modifs[cle()] = modifs[cle()] || {})[el.dataset.champ] = el.innerHTML;
+      ajusterTexte(el);
+    });
+    el.addEventListener('keydown', (ev) => {         // Entrée = retour à la ligne simple
+      if (ev.key === 'Enter') { ev.preventDefault(); document.execCommand('insertLineBreak'); }
+    });
+    el.addEventListener('paste', (ev) => {           // on colle toujours du texte brut
+      ev.preventDefault();
+      const t = (ev.clipboardData || window.clipboardData).getData('text/plain').replace(/\r?\n/g, ' ');
+      document.execCommand('insertText', false, t);
+    });
+  });
+
+  new ResizeObserver(ajusterEchelle).observe(viewport);
+  window.addEventListener('resize', ajusterEchelle);
+  ajusterEchelle();
+  afficher();
+  document.fonts.ready.then(ajusterTous);
+  chargerH2C().catch(() => {});   // préchargé pour que le PDF soit instantané
 </script>
 
 </body>
