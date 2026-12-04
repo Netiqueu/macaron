@@ -317,30 +317,31 @@
         fond = nom du fichier dans Lib/Fond/ (Noël : "noel" + fond)
         Marché normal : Lib/Fond/sucre.png, sale.png, ancienne.png, cookie.png
         Marché de Noël : Lib/Fond/noelsucre.png, noelsale.png, noelancienne.png, noelcookie.png
+        gluten = texte sous « faits maison » (laisser "" pour ne rien afficher)
   ===================================================================== */
   const TYPES = {
     sucre: {
       label: 'Sucrés', fond: 'sucre',
-      macarons: "macarons sucrés", quantite: "9 macarons", unite: "1,5€ l'unité", lot: "10€",
+      macarons: "macarons sucrés", gluten: "sans gluten, sauf spéculos", quantite: "9 macarons", unite: "1,5€ l'unité", lot: "10€",
       sucre: "25% de sucre en moins<br>pour plus de poudre d'amande"
     },
     sale: {
       label: 'Salés', fond: 'sale',
-      macarons: "macarons salés", quantite: "9 macarons", unite: "2€ l'unité", lot: "16€",
+      macarons: "macarons salés", gluten: "sans gluten", quantite: "9 macarons", unite: "2€ l'unité", lot: "16€",
       sucre: "25% de sucre en moins<br>pour plus de poudre d'amande"
     },
     ancienne: {
       label: 'À l’ancienne', fond: 'ancienne',
-      macarons: "macarons à l'ancienne", quantite: "le sachet", unite: "", lot: "5€",
+      macarons: "macarons à l'ancienne", gluten: "", quantite: "le sachet", unite: "", lot: "5€",
       sucre: "Un plaisir simple et authentique<br>Moelleux et Gourmands"
     },
     cookie: {
       label: 'Cookies', fond: 'cookie',
-      macarons: "cookies", quantite: "Chocolat,<br>Nutella,<br>Framboise<br>Chocolat blanc", unite: "", lot: "3€",
+      macarons: "cookies", gluten: "", quantite: "Chocolat,<br>Nutella,<br>Framboise<br>Chocolat blanc", unite: "", lot: "3€",
       sucre: "Un plaisir simple et authentique<br>Moelleux et Gourmands"
     }
   };
-  const FIXES = { maison: "faits maison", gluten: "sans gluten" }; // identiques sur toutes les affiches
+  const FIXES = { maison: "faits maison" }; // identique sur toutes les affiches
 
   /* =====================================================================
      B. OUTILS
